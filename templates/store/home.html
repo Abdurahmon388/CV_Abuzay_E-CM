@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 pt-6 space-y-12">
+
+    <!-- HERO BANNER (100% O'chmaydigan Custom 3D SVG Flagship Illyustratsiya bilan) -->
+    <section class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-brand-900 via-brand-700 to-sky-600 text-white shadow-xl shadow-blue-900/15">
+        <div class="p-8 md:p-12 grid grid-cols-1 md:grid-cols-12 items-center gap-8">
+            <div class="md:col-span-7 space-y-4">
+                <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur px-3.5 py-1 rounded-full text-xs font-bold text-sky-200">
+                    ⚡ ABUZAY PRO • 0% MUDDATLI TO'LOV • PROMOKOD: ABUZAY10
+                </span>
+                <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">
+                    Flagman Smartfonlar va Zamonaviy Texnika
+                </h1>
+                <p class="text-blue-100 text-sm md:text-base max-w-lg">
+                    Boshlang'ich to'lovsiz 12 oygacha halol nasiya. Toshkent bo'ylab 1 kunda bepul yetkazib berish va rasmiy kafolat!
+                </p>
+                <div class="pt-2 flex flex-wrap gap-3">
+                    <a href="#catalog-grid" class="bg-white text-brand-700 hover:bg-blue-50 px-6 py-3 rounded-xl font-extrabold text-sm shadow-lg transition">
+                        Katalogni ko'rish (36+) →
+                    </a>
+                    <a href="/accounts/gmail-otp/" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-5 py-3 rounded-xl font-extrabold text-sm shadow-lg transition">
+                        ✉️ Gmail OTP bilan kirish
+                    </a>
+                </div>
+            </div>
+
+            <!-- Inline SVG Flagship Artwork (Hech qachon sinmaydi!) -->
+            <div class="md:col-span-5 flex justify-center">
+                <svg class="w-72 h-64 animate-float drop-shadow-2xl" viewBox="0 0 360 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="20" width="320" height="260" rx="32" fill="white" fill-opacity="0.1" stroke="white" stroke-opacity="0.25" stroke-width="2"/>
+                    <!-- Phone body -->
+                    <rect x="115" y="34" width="130" height="232" rx="26" fill="#0F172A" stroke="#38BDF8" stroke-width="4"/>
+                    <rect x="123" y="42" width="114" height="216" rx="20" fill="url(#phoneScreen)"/>
+                    <rect x="158" y="48" width="44" height="10" rx="5" fill="#0F172A"/>
+                    <text x="180" y="135" fill="white" font-family="Arial,sans-serif" font-size="16" font-weight="bold" text-anchor="middle">iPhone 17 Pro</text>
+                    <text x="180" y="158" fill="#BAE6FD" font-family="Arial,sans-serif" font-size="12" font-weight="bold" text-anchor="middle">0% NASIYA • 12 OY</text>
+                    <rect x="142" y="176" width="76" height="26" rx="13" fill="#0052FF"/>
+                    <text x="180" y="193" fill="white" font-family="Arial,sans-serif" font-size="11" font-weight="bold" text-anchor="middle">ABUZAY PRO</text>
+                    <!-- Floating badge -->
+                    <rect x="225" y="65" width="95" height="44" rx="14" fill="#10B981"/>
+                    <text x="272" y="85" fill="#022C22" font-family="Arial,sans-serif" font-size="11" font-weight="bold" text-anchor="middle">CHEGIRMA</text>
+                    <text x="272" y="100" fill="white" font-family="Arial,sans-serif" font-size="13" font-weight="bold" text-anchor="middle">-20% VIP</text>
+                    <defs>
+                        <linearGradient id="phoneScreen" x1="123" y1="42" x2="237" y2="258" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#0052FF"/>
+                            <stop offset="100%" stop-color="#0EA5E9"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8 TA KATEGORIYA -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+        {% for cat in categories|slice:":8" %}
+        <a href="/?category={{ cat.slug }}" class="bg-white rounded-2xl p-3.5 border border-slate-100 card-hover flex flex-col justify-between h-32 group">
+            <span class="text-[11px] font-extrabold uppercase tracking-tight text-slate-800 group-hover:text-brand-600 line-clamp-2">{{ cat.name }}</span>
+            <div class="self-end w-12 h-12 rounded-xl bg-blue-50 text-brand-600 flex items-center justify-center group-hover:bg-brand-600 group-hover:text-white transition">
+                <i data-lucide="{{ cat.icon|default:'package' }}" class="w-6 h-6"></i>
+            </div>
+        </a>
+        {% endfor %}
+    </section>
+
+    <!-- MAHSULOTLAR KATALOGI -->
+    <section id="catalog-grid" class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <h2 class="text-2xl font-extrabold text-slate-900">Bozordagi barcha mahsulotlar</h2>
+                <p class="text-xs text-slate-500">Jami <b>{{ products.count }}</b> ta sifatli va kafolatlangan mahsulot</p>
+            </div>
+            <div class="flex gap-2 text-xs font-semibold">
+                <a href="/" class="px-3.5 py-2 rounded-xl bg-brand-600 text-white">Barchasi</a>
+                <a href="/?sort=price_asc" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-brand-600">Arzonroq</a>
+                <a href="/?sort=price_desc" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-brand-600">Qimmatroq</a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+            {% for product in products %}
+            <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden card-hover flex flex-col justify-between group">
+                <div>
+                    <div class="relative aspect-square bg-slate-100 overflow-hidden">
+                        <a href="/product/{{ product.slug }}/">
+                            <img src="{{ product.get_image }}"
+                                 onerror="this.onerror=null; this.src='{{ product.fallback_svg }}';"
+                                 alt="{{ product.name }}"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        </a>
+                        <div class="absolute top-3 left-3 flex flex-col gap-1">
+                            <span class="bg-brand-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-lg shadow">0% NASIYA</span>
+                            {% if product.discount_percent > 0 %}
+                            <span class="bg-sky-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-lg shadow">-{{ product.discount_percent }}%</span>
+                            {% endif %}
+                        </div>
+                        <div class="absolute top-3 right-3 flex flex-col gap-1.5">
+                            <a href="/wishlist/toggle/{{ product.id }}/" class="w-8 h-8 rounded-full bg-white/90 text-slate-600 hover:text-rose-500 flex items-center justify-center shadow">
+                                <i data-lucide="heart" class="w-4 h-4 {% if product.id in wishlist_ids %}fill-rose-500 text-rose-500{% endif %}"></i>
+                            </a>
+                            <a href="/compare/toggle/{{ product.id }}/" class="w-8 h-8 rounded-full bg-white/90 text-slate-600 hover:text-brand-600 flex items-center justify-center shadow">
+                                <i data-lucide="scale" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="p-4 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-semibold text-brand-600">{{ product.category.name }}</span>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">{{ product.brand }}</span>
+                        </div>
+                        <h3 class="font-bold text-sm text-slate-900 line-clamp-2 group-hover:text-brand-600 transition">
+                            <a href="/product/{{ product.slug }}/">{{ product.name }}</a>
+                        </h3>
+                        <div class="inline-block bg-blue-50 text-brand-700 text-[11px] font-bold px-2.5 py-0.5 rounded-md">
+                            {{ product.monthly_installment }} so'm / oyiga
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-4 pb-4 pt-2 border-t border-slate-50 flex items-center justify-between gap-2">
+                    <div>
+                        {% if product.old_price %}
+                        <span class="text-[11px] text-slate-400 line-through block">{{ product.old_price }} so'm</span>
+                        {% endif %}
+                        <span class="text-base font-extrabold text-slate-900">{{ product.base_price }} so'm</span>
+                    </div>
+                    <a href="/cart/add/{{ product.id }}/" class="bg-brand-600 hover:bg-brand-700 text-white p-2.5 rounded-xl shadow-md transition">
+                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

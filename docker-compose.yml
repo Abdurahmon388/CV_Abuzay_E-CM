@@ -1,0 +1,13 @@
+version: '3.9'
+services:
+  web:
+    build: .
+    command: >
+      sh -c "python manage.py makemigrations accounts store orders &&
+             python manage.py migrate &&
+             python manage.py seed_data &&
+             gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3"
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"

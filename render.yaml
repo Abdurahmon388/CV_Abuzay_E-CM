@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: abuzay-market
+    env: python
+    plan: free
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn config.wsgi:application"
+    envVars:
+      - key: DEBUG
+        value: "0"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: EMAIL_HOST_USER
+        value: "your_email@gmail.com"
+      - key: EMAIL_HOST_PASSWORD
+        value: "your_16_char_app_password"

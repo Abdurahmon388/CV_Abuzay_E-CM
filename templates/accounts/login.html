@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Kirish — Abuzay Market{% endblock %}
+{% block content %}
+<div class="min-h-[80vh] flex items-center justify-center px-4 py-12 bg-gradient-to-br from-slate-900 via-brand-900 to-brand-700">
+    <div class="w-full max-w-md bg-white rounded-3xl p-8 shadow-2xl space-y-5">
+        <h1 class="text-2xl font-extrabold text-center text-slate-900">Tizimga kirish</h1>
+        <a href="/accounts/gmail-otp/" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-extrabold text-xs flex items-center justify-center gap-2 shadow">
+            ✉️ Google Gmail 6-xonali OTP kod bilan kirish (Bepul)
+        </a>
+        <div class="text-center text-[11px] text-slate-400">yoki login va parol orqali</div>
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+            <input type="text" name="username" required placeholder="Login (admin)" class="w-full px-4 py-3 rounded-xl border text-sm">
+            <input type="password" name="password" required placeholder="Parol" class="w-full px-4 py-3 rounded-xl border text-sm">
+            <button type="submit" class="w-full bg-brand-600 text-white py-3 rounded-xl font-extrabold text-sm">Kirish →</button>
+        </form>
+        <p class="text-center text-xs text-slate-500">Hisobingiz yo'qmi? <a href="/accounts/register/" class="text-brand-600 font-bold">Ro'yxatdan o'tish</a></p>
+    </div>
+</div>
+{% endblock %}

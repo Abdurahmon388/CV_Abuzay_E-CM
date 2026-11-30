@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Savat — Abuzay Market{% endblock %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-8">
+    <h1 class="text-2xl font-extrabold mb-6">Sizning savatingiz</h1>
+    {% if cart_items %}
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-4">
+            {% for item in cart_items %}
+            <div class="bg-white rounded-2xl p-4 border border-slate-100 flex items-center gap-4">
+                <img src="{{ item.product.get_image }}" onerror="this.onerror=null; this.src='{{ item.product.fallback_svg }}';" class="w-20 h-20 rounded-xl object-cover">
+                <div class="flex-1">
+                    <h3 class="font-bold text-sm">{{ item.product.name }}</h3>
+                    <p class="text-xs text-brand-600 font-bold">{{ item.unit_price }} so'm</p>
+                </div>
+                <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
+                    <a href="/cart/qty/{{ item.key }}/minus/" class="w-7 h-7 bg-white rounded-lg flex items-center justify-center font-bold">−</a>
+                    <span class="font-bold text-xs px-1">{{ item.qty }}</span>
+                    <a href="/cart/qty/{{ item.key }}/plus/" class="w-7 h-7 bg-white rounded-lg flex items-center justify-center font-bold">+</a>
+                </div>
+                <div class="text-right">
+                    <p class="font-extrabold text-sm">{{ item.subtotal }} so'm</p>
+                    <a href="/cart/qty/{{ item.key }}/remove/" class="text-[11px] text-rose-500">O'chirish</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="bg-white rounded-3xl p-6 border border-blue-100 shadow-lg space-y-4 h-fit">
+            <form method="post" class="space-y-1">
+                {% csrf_token %}
+                <label class="text-[11px] font-bold text-slate-600">Promokod (ABUZAY10 yoki STAFF20):</label>
+                <div class="flex gap-2">
+                    <input type="text" name="promo_code" value="{{ promo_code }}" placeholder="ABUZAY10" class="flex-1 px-3 py-2 rounded-xl border text-xs font-bold uppercase">
+                    <button type="submit" class="bg-slate-900 text-white px-4 py-2 rounded-xl text-xs font-bold">Qo'llash</button>
+                </div>
+            </form>
+            <div class="text-sm space-y-1">
+                <div class="flex justify-between"><span>Summa:</span><b>{{ subtotal_price }} so'm</b></div>
+                {% if discount_amount > 0 %}<div class="flex justify-between text-emerald-600 font-bold"><span>Chegirma:</span><span>− {{ discount_amount }} so'm</span></div>{% endif %}
+                <div class="flex justify-between text-lg font-extrabold pt-2 border-t"><span>Jami:</span><span class="text-brand-600">{{ total_price }} so'm</span></div>
+            </div>
+            <a href="/orders/checkout/" class="block text-center bg-brand-600 text-white py-3.5 rounded-2xl font-extrabold text-sm">Rasmiylashtirish →</a>
+        </div>
+    </div>
+    {% else %}
+    <div class="bg-white rounded-3xl p-10 text-center max-w-md mx-auto space-y-3">
+        <p class="font-bold">Savatingiz bo'sh</p>
+        <a href="/" class="inline-block bg-brand-600 text-white px-5 py-2.5 rounded-xl text-xs font-bold">Katalogga o'tish</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

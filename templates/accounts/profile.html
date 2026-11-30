@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Profil — Abuzay Market{% endblock %}
+{% block content %}
+
+<div class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-4 gap-6">
+    <div class="bg-white rounded-3xl p-6 border space-y-4 h-fit">
+        <h2 class="font-extrabold text-lg">{{ user.username }}</h2>
+        <p class="text-xs text-slate-500">{{ user.email|default:"Tasdiqlangan mijoz" }}</p>
+        <form action="/accounts/logout/" method="post">{% csrf_token %}<button class="w-full py-2 rounded-xl bg-rose-50 text-rose-600 font-bold text-xs">Chiqish</button></form>
+    </div>
+    <div class="lg:col-span-3 bg-white rounded-3xl p-6 border space-y-4">
+        <h1 class="text-xl font-extrabold">Buyurtmalar tarixi</h1>
+        {% for o in orders %}
+        <div class="p-3 border rounded-xl flex justify-between text-xs">
+            <span><b>#ABZ-{{ o.id }}</b> • {{ o.payment_method }}</span>
+            <span><b>{{ o.total_amount }} so'm</b> ({{ o.get_status_display }})</span>
+        </div>
+        {% empty %}<p class="text-xs text-slate-500">Buyurtmalar yo'q.</p>{% endfor %}
+    </div>
+</div>
+
+{% endblock %}

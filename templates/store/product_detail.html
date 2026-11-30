@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} — Abuzay Market{% endblock %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-6 space-y-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-blue-100 p-4 shadow-sm aspect-square flex items-center justify-center">
+            <img src="{{ product.get_image }}" onerror="this.onerror=null; this.src='{{ product.fallback_svg }}';" alt="{{ product.name }}" class="w-full h-full object-contain rounded-2xl">
+        </div>
+        <div class="lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-100 shadow-sm space-y-4">
+            <span class="text-emerald-600 font-bold bg-emerald-50 px-2.5 py-0.5 rounded-full text-xs">✓ Sotuvda mavjud ({{ product.total_stock }} dona)</span>
+            <h1 class="text-2xl font-extrabold text-slate-900">{{ product.name }}</h1>
+            <p class="text-xs text-slate-500">Brend: <b class="text-brand-600">{{ product.brand }}</b> • Artikul: <b>{{ product.sku_code }}</b></p>
+            <div class="border-t border-slate-100 pt-3 space-y-2 text-xs">
+                {% for k, v in product.specs_json.items %}
+                <div class="flex justify-between py-1 border-b border-dashed border-slate-200">
+                    <span class="text-slate-500">{{ k }}:</span><span class="font-bold">{{ v }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            <p class="text-xs text-slate-600 bg-slate-50 p-3.5 rounded-2xl">{{ product.description }}</p>
+        </div>
+        <div class="lg:col-span-3">
+            <form action="/cart/add/{{ product.id }}/" method="post" class="bg-white rounded-3xl p-6 border-2 border-blue-100 shadow-xl space-y-4">
+                {% csrf_token %}
+                <div>
+                    {% if product.old_price %}<span class="text-xs text-slate-400 line-through block">{{ product.old_price }} so'm</span>{% endif %}
+                    <div class="text-3xl font-extrabold text-slate-900">{{ product.base_price }} so'm</div>
+                    <div class="mt-2 bg-blue-50 text-brand-700 px-3 py-1.5 rounded-xl text-xs font-extrabold">12 oyga: {{ product.monthly_installment }} so'm/oy</div>
+                </div>
+                <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white py-3.5 rounded-2xl font-extrabold text-sm">Savatga qo'shish</button>
+                <button type="submit" name="buy_now" value="1" class="w-full bg-blue-50 text-brand-700 py-3 rounded-2xl font-extrabold text-sm">⚡ Bir klikda olish</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

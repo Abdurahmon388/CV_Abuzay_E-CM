@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Taqqoslash — Abuzay Market{% endblock %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-8 space-y-6">
+    <h1 class="text-2xl font-extrabold">Mahsulotlarni taqqoslash</h1>
+    {% if products %}
+    <div class="bg-white rounded-3xl border border-slate-100 overflow-x-auto">
+        <table class="w-full text-left text-xs">
+            <tr class="border-b">
+                <th class="p-4">Mahsulot</th>
+                {% for p in products %}
+                <td class="p-4 text-center space-y-2">
+                    <img src="{{ p.get_image }}" onerror="this.onerror=null; this.src='{{ p.fallback_svg }}';" class="w-24 h-24 object-cover rounded-xl mx-auto">
+                    <p class="font-extrabold">{{ p.name }}</p>
+                    <p class="text-brand-600 font-bold">{{ p.base_price }} so'm</p>
+                </td>
+                {% endfor %}
+            </tr>
+            <tr class="border-b"><th class="p-4 bg-slate-50">Brend</th>{% for p in products %}<td class="p-4 text-center font-bold">{{ p.brand }}</td>{% endfor %}</tr>
+            <tr><th class="p-4 bg-slate-50">Xususiyat</th>{% for p in products %}<td class="p-4 text-center">{{ p.material_info }}</td>{% endfor %}</tr>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-xs text-slate-500">Taqqoslash uchun mahsulot kartochkasidagi ⚖️ tugmasini bosing.</p>
+    {% endif %}
+</div>
+{% endblock %}

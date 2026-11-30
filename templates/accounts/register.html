@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Ro'yxatdan o'tish{% endblock %}
+{% block content %}
+<div class="min-h-[80vh] flex items-center justify-center px-4 py-12 bg-gradient-to-br from-brand-900 to-sky-600">
+    <div class="w-full max-w-md bg-white rounded-3xl p-8 shadow-2xl space-y-4">
+        <h1 class="text-2xl font-extrabold text-center">Ro'yxatdan o'tish</h1>
+        <form method="post" class="space-y-3">
+            {% csrf_token %}
+            {% for field in form %}
+            <div><label class="text-xs font-bold block mb-1">{{ field.label }}</label><input type="{{ field.field.widget.input_type|default:'text' }}" name="{{ field.name }}" required class="w-full px-4 py-2 rounded-xl border text-sm"></div>
+            {% endfor %}
+            <button type="submit" class="w-full bg-brand-600 text-white py-3 rounded-xl font-extrabold text-sm">Yaratish</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

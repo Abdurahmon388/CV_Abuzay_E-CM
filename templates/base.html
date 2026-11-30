@@ -1,0 +1,213 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Abuzay Market — Zamonaviy Onlayn Marketpleys{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: {
+                        brand: { 50: '#eff6ff', 100: '#dbeafe', 500: '#2563eb', 600: '#0052ff', 700: '#1d4ed8', 800: '#1e40af', 900: '#0f172a' }
+                    },
+                    animation: { 'float': 'float 4s ease-in-out infinite', 'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite' },
+                    keyframes: { float: { '0%, 100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-10px)' } } }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-nav { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(14px); }
+        .card-hover { transition: all 0.25s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 35px -10px rgba(0, 82, 255, 0.16); border-color: #93c5fd; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased flex flex-col min-h-screen">
+
+    <!-- TOP BAR -->
+    <div class="bg-gradient-to-r from-brand-900 via-brand-800 to-brand-700 text-white text-xs py-2 border-b border-blue-500/20">
+        <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1.5 font-medium"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-sky-400"></i> O'zbekiston, Toshkent</span>
+                <a href="tel:+998991239878" class="flex items-center gap-1.5 hover:text-sky-300 font-bold"><i data-lucide="phone-call" class="w-3.5 h-3.5 text-sky-400"></i> +998 99 123 98 78</a>
+                <a href="/track/" class="flex items-center gap-1 bg-white/10 hover:bg-white/20 px-2.5 py-0.5 rounded-full font-bold text-sky-200 transition">📦 Buyurtmani kuzatish</a>
+                <a href="/api-hub/" class="hidden sm:flex items-center gap-1 bg-sky-500/25 hover:bg-sky-500/40 px-2.5 py-0.5 rounded-full font-bold text-sky-200 transition">⚙️ API & Admin</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="hidden md:flex items-center gap-1.5 bg-white/10 px-2.5 py-0.5 rounded-full text-[11px]">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> USD = 12 850.00
+                </span>
+                <a href="/accounts/gmail-otp/" class="bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-emerald-200 px-2.5 py-0.5 rounded-full font-bold text-[11px]">
+                    ✉️ Gmail OTP Kirish
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN HEADER -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-blue-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+            <a href="/" class="flex items-center gap-2.5 shrink-0 group">
+                <svg class="w-10 h-10 drop-shadow" viewBox="0 0 48 48" fill="none">
+                    <rect width="48" height="48" rx="14" fill="#0052FF"/>
+                    <path d="M16 18C16 13.6 19.6 10 24 10C28.4 10 32 13.6 32 18" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M13 18H35L33.2 35.5C33.05 37 31.8 38 30.3 38H17.7C16.2 38 14.95 37 14.8 35.5L13 18Z" fill="white" fill-opacity="0.2" stroke="white" stroke-width="2.5"/>
+                    <path d="M24 22L20 31H28L24 22Z" fill="white"/>
+                </svg>
+                <div class="leading-tight">
+                    <span class="text-xl font-extrabold text-brand-700 block">ABUZAY</span>
+                    <span class="text-[10px] font-extrabold tracking-[0.2em] text-slate-500 uppercase block -mt-0.5">MARKET</span>
+                </div>
+            </a>
+
+            <button onclick="document.getElementById('mega-catalog').classList.toggle('hidden')" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition shrink-0">
+                <i data-lucide="layout-grid" class="w-4 h-4"></i> <span>Katalog</span>
+            </button>
+
+            <form action="/" method="get" class="flex-1 max-w-2xl relative hidden sm:block">
+                <input type="text" name="q" value="{{ request.GET.q|default:'' }}" placeholder="36+ mahsulot, brend yoki toifani qidiring..." class="w-full pl-4 pr-12 py-2.5 rounded-xl border-2 border-blue-100 focus:border-brand-600 outline-none text-sm bg-slate-50 focus:bg-white transition">
+                <button type="submit" class="absolute right-1.5 top-1/2 -translate-y-1/2 bg-brand-600 text-white p-2 rounded-lg"><i data-lucide="search" class="w-4 h-4"></i></button>
+            </form>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+                <a href="/compare/" class="flex flex-col items-center p-2 rounded-xl hover:bg-blue-50 text-slate-600 hover:text-brand-600 relative">
+                    <i data-lucide="scale" class="w-5 h-5"></i>
+                    <span class="text-[11px] font-semibold hidden md:block">Taqqoslash</span>
+                    {% if compare_count > 0 %}<span class="absolute top-1 right-1 bg-indigo-600 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">{{ compare_count }}</span>{% endif %}
+                </a>
+                <a href="/wishlist/" class="flex flex-col items-center p-2 rounded-xl hover:bg-blue-50 text-slate-600 hover:text-brand-600 relative">
+                    <i data-lucide="heart" class="w-5 h-5"></i>
+                    <span class="text-[11px] font-semibold hidden md:block">Tanlangan</span>
+                    {% if wishlist_count > 0 %}<span class="absolute top-1 right-1 bg-sky-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">{{ wishlist_count }}</span>{% endif %}
+                </a>
+                <a href="/cart/" class="flex flex-col items-center p-2 rounded-xl hover:bg-blue-50 text-slate-600 hover:text-brand-600 relative">
+                    <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                    <span class="text-[11px] font-semibold hidden md:block">Savat</span>
+                    <span class="absolute top-1 right-1 bg-brand-600 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">{{ cart_count|default:0 }}</span>
+                </a>
+                {% if user.is_authenticated %}
+                    <a href="/accounts/profile/" class="bg-blue-50 hover:bg-brand-600 text-brand-700 hover:text-white px-3 py-2 rounded-xl text-xs font-extrabold transition">{{ user.username }}</a>
+                {% else %}
+                    <a href="/accounts/login/" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold">Kirish</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="border-t border-slate-100 bg-white/95">
+            <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto text-xs font-semibold whitespace-nowrap">
+                <a href="/?tag=top" class="bg-gradient-to-r from-brand-600 to-sky-500 text-white px-3 py-1 rounded-full">⚡ Online Nasiya (0% SSUDA)</a>
+                <a href="/?tag=top" class="px-3 py-1 rounded-full hover:bg-blue-50 text-slate-700">🔥 TOP mahsulotlar</a>
+                <a href="/?tag=sale" class="px-3 py-1 rounded-full hover:bg-blue-50 text-slate-700">🏷️ Katta chegirmalar</a>
+                <a href="/?sort=price_asc" class="px-3 py-1 rounded-full hover:bg-blue-50 text-slate-700">💎 Arzon narxlar</a>
+                <a href="/api/v1/docs/" target="_blank" class="px-3 py-1 rounded-full bg-blue-50 text-brand-700 font-bold">📘 Swagger API</a>
+                <a href="/admin/" target="_blank" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-bold">⚙️ Admin Panel</a>
+            </div>
+        </div>
+
+        <div id="mega-catalog" class="hidden absolute left-0 right-0 bg-white border-b border-blue-100 shadow-2xl z-50">
+            <div class="max-w-7xl mx-auto p-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+                {% for cat in categories %}
+                <a href="/?category={{ cat.slug }}" class="flex items-center gap-3 p-3 rounded-xl hover:bg-blue-50 border border-transparent hover:border-blue-100 transition">
+                    <div class="w-10 h-10 rounded-lg bg-blue-100 text-brand-600 flex items-center justify-center"><i data-lucide="{{ cat.icon|default:'layers' }}" class="w-5 h-5"></i></div>
+                    <div>
+                        <p class="font-bold text-sm text-slate-800">{{ cat.name }}</p>
+                        <p class="text-xs text-slate-400">{{ cat.products.count }} ta mahsulot</p>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </header>
+
+    {% if messages %}
+    <div class="max-w-7xl mx-auto px-4 pt-4 space-y-2">
+        {% for message in messages %}
+        <div class="bg-brand-900 text-white px-4 py-3 rounded-2xl text-xs font-bold flex items-center justify-between shadow-lg border border-sky-400/30">
+            <span>✓ {{ message }}</span>
+            <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white">✕</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <main class="flex-1">{% block content %}{% endblock %}</main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 text-slate-600 text-sm mt-16">
+        <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="space-y-2">
+                <p class="font-extrabold text-lg text-brand-700">ABUZAY MARKET</p>
+                <p class="text-xs text-slate-500">Staff/Architect darajasidagi onlayn marketpleys. 0% muddatli to'lov va rasmiy kafolat.</p>
+                <p class="text-xs font-extrabold text-brand-600">📞 +998 99 123 98 78</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-slate-900 mb-3 text-xs uppercase">Kompaniya</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="/about/" class="hover:text-brand-600">Biz haqimizda</a></li>
+                    <li><a href="/blog/" class="hover:text-brand-600">Blog va Yangiliklar</a></li>
+                    <li><a href="/terms/" class="hover:text-brand-600">Ommaviy Oferta</a></li>
+                    <li><a href="/track/" class="hover:text-brand-600">Buyurtmani kuzatish</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-slate-900 mb-3 text-xs uppercase">Dasturchilar & Kirish</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="/accounts/gmail-otp/" class="text-emerald-600 font-bold hover:underline">Google Gmail OTP Kirish</a></li>
+                    <li><a href="/api-hub/" class="text-brand-600 font-bold hover:underline">API & Ma'lumot Qo'shish</a></li>
+                    <li><a href="/api/v1/docs/" target="_blank" class="hover:text-brand-600">Swagger OpenAPI 3.0</a></li>
+                    <li><a href="/admin/" target="_blank" class="hover:text-brand-600">Admin Panel</a></li>
+                </ul>
+            </div>
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 space-y-1 text-xs">
+                <p class="font-extrabold text-slate-900">Yuridik rekvizitlar</p>
+                <p>STIR: <strong>309 095 650</strong></p>
+                <p>MFO: <strong>01095, ALLIANCE BANK ATB</strong></p>
+                <p>H/R: <strong>2020 8000 9054 6738 5002</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI SUPPORT WIDGET -->
+    <div class="fixed bottom-5 right-5 z-50">
+        <div id="ai-chat-box" class="hidden mb-3 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-blue-100 overflow-hidden flex flex-col">
+            <div class="bg-gradient-to-r from-brand-700 to-sky-500 p-4 text-white flex items-center justify-between">
+                <span class="font-bold text-sm">🤖 Abuzay AI Support</span>
+                <button onclick="document.getElementById('ai-chat-box').classList.add('hidden')">✕</button>
+            </div>
+            <div id="ai-messages" class="p-4 h-64 overflow-y-auto space-y-2.5 bg-slate-50 text-xs">
+                <div class="bg-white p-3 rounded-2xl shadow-sm border border-blue-50">Assalomu alaykum! Mahsulotlar, <b>ABUZAY10</b> promokodi yoki <b>Gmail OTP</b> haqida so'rang!</div>
+            </div>
+            <form onsubmit="handleAISubmit(event)" class="p-3 bg-white border-t border-slate-100 flex gap-2">
+                <input id="ai-input" type="text" placeholder="Savolingiz..." class="flex-1 text-xs px-3 py-2 rounded-xl bg-slate-100 outline-none">
+                <button type="submit" class="bg-brand-600 text-white px-3 py-2 rounded-xl text-xs font-bold">→</button>
+            </form>
+        </div>
+        <button onclick="document.getElementById('ai-chat-box').classList.toggle('hidden')" class="ml-auto bg-gradient-to-r from-brand-600 to-sky-500 text-white px-4 py-3.5 rounded-full shadow-xl flex items-center gap-2 font-extrabold text-sm">
+            <i data-lucide="sparkles" class="w-5 h-5"></i> <span>AI Yordam</span>
+        </button>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        async function handleAISubmit(e) {
+            e.preventDefault();
+            const inp = document.getElementById('ai-input');
+            const msg = inp.value.trim();
+            if (!msg) return;
+            const box = document.getElementById('ai-messages');
+            box.innerHTML += `<div class="ml-auto max-w-[80%] bg-brand-600 text-white p-2.5 rounded-2xl">${msg}</div>`;
+            inp.value = '';
+            const res = await fetch('/api/v1/ai-support/', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({message: msg}) });
+            const data = await res.json();
+            box.innerHTML += `<div class="bg-white p-2.5 rounded-2xl shadow-sm border border-blue-100">${data.reply}</div>`;
+            box.scrollTop = box.scrollHeight;
+        }
+    </script>
+</body>
+</html>
