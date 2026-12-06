@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load market_filters %}
+{% block title %}{% tr_name product %} — Abuzay Luxury Market{% endblock %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-3 sm:px-6 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 bg-white rounded-3xl border p-6 aspect-square flex items-center justify-center shadow-sm">
+            <img src="{{ product.get_image }}" onerror="this.onerror=null; this.src='{{ product.fallback_svg }}';" class="w-full h-full object-contain">
+        </div>
+        <div class="lg:col-span-4 bg-white rounded-3xl p-6 border space-y-4 shadow-sm">
+            <span class="bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold">✓ {{ t.in_stock }}</span>
+            <h1 class="text-2xl font-extrabold text-obsidian-950">{% tr_name product %}</h1>
+            <p class="text-xs text-slate-500">{{ t.brand }}: <b class="text-gold-600">{{ product.brand }}</b> • {{ t.sku }}: <b>{{ product.sku_code }}</b></p>
+            <div class="space-y-2 text-xs border-t pt-3">
+                {% for k, v in product.specs_json.items %}
+                <div class="flex justify-between py-1 border-b border-dashed"><span>{{ k }}:</span><b>{{ v }}</b></div>
+                {% endfor %}
+            </div>
+            <p class="text-xs text-slate-600 bg-slate-50 p-3.5 rounded-2xl">{% tr_desc product %}</p>
+        </div>
+        <div class="lg:col-span-3 bg-white rounded-3xl p-6 border-2 border-gold-500/40 shadow-xl space-y-4">
+            {% if product.old_price %}<span class="text-xs text-slate-400 line-through block">{{ product.old_price|price_uzs }} {{ t.currency }}</span>{% endif %}
+            <div class="text-2xl font-extrabold text-obsidian-950">{{ product.base_price|price_uzs }} {{ t.currency }}</div>
+            <div class="bg-amber-50 text-amber-900 px-3 py-1.5 rounded-xl text-xs font-extrabold">{{ product.monthly_installment|price_uzs }} {{ t.per_month }}</div>
+            <a href="/cart/add/{{ product.id }}/" class="block text-center bg-obsidian-950 text-gold-400 py-3.5 rounded-2xl font-extrabold text-sm">{{ t.add_to_cart }}</a>
+            <a href="/cart/add/{{ product.id }}/?buy_now=1" class="block text-center bg-gradient-to-r from-gold-400 to-gold-500 text-obsidian-950 py-3 rounded-2xl font-extrabold text-sm">⚡ {{ t.buy_now }}</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

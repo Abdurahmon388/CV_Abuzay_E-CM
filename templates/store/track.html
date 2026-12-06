@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{{ t.track_order }}{% endblock %}
+{% block content %}
+<div class="max-w-2xl mx-auto px-4 py-10">
+    <div class="bg-white rounded-3xl p-6 border text-center space-y-4">
+        <h1 class="text-xl font-extrabold">{{ t.track_order }}</h1>
+        <form method="get" class="flex gap-2 max-w-md mx-auto">
+            <input type="text" name="order_id" value="{{ query_code }}" placeholder="#ABZ-1" class="flex-1 px-4 py-2.5 rounded-xl border text-sm">
+            <button type="submit" class="bg-obsidian-950 text-gold-400 px-5 py-2.5 rounded-xl font-bold text-sm">→</button>
+        </form>
+        {% if order %}<p class="font-extrabold text-emerald-600">#ABZ-{{ order.id }} — {{ order.get_status_display }}</p>{% endif %}
+    </div>
+</div>
+{% endblock %}

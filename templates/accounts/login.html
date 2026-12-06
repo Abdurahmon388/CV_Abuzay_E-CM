@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Kirish — Abuzay Luxury Market{% endblock %}
+{% block content %}
+<div class="min-h-[80vh] flex items-center justify-center px-4 py-12 bg-gradient-to-br from-obsidian-950 via-obsidian-900 to-obsidian-800">
+    <div class="w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-gold-500/30 space-y-5">
+        <div class="text-center space-y-1">
+            <h1 class="text-2xl font-extrabold text-obsidian-950">Tizimga kirish</h1>
+            <p class="text-xs text-slate-500">Ism-familiya (yoki telefon raqam) va parolingizni kiriting</p>
+        </div>
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Ism-familiya yoki Telefon raqam</label>
+                <input type="text" name="login_input" required placeholder="Abdurahmon Zayniddinov yoki +998991239878" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-gold-500 outline-none text-sm">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Parolingiz</label>
+                <input type="password" name="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-gold-500 outline-none text-sm">
+            </div>
+            <button type="submit" class="w-full bg-obsidian-950 text-gold-400 py-3.5 rounded-xl font-extrabold text-sm shadow-lg">Kirish →</button>
+        </form>
+        <div class="pt-3 border-t border-slate-100 text-center">
+            <a href="/accounts/telegram/" class="inline-block w-full bg-gradient-to-r from-gold-400 to-gold-500 text-obsidian-950 py-3 rounded-xl font-extrabold text-xs shadow">
+                ✦ Ro'yxatdan o'tish (Telegram orqali tasdiqlash)
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

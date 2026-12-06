@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load market_filters %}
+{% block title %}{{ t.checkout_btn }}{% endblock %}
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-8">
+    <form method="post" class="bg-white rounded-3xl p-6 border space-y-4">
+        {% csrf_token %}
+        <h1 class="text-xl font-extrabold">{{ t.checkout_btn }}</h1>
+        <input type="text" name="full_name" required value="{{ user.get_full_name|default:user.username }}" placeholder="Ism-familiya" class="w-full px-4 py-3 rounded-xl border text-sm">
+        <input type="tel" name="phone" required placeholder="+998 99 123 98 78" class="w-full px-4 py-3 rounded-xl border text-sm">
+        <textarea name="address" rows="2" required placeholder="Yetkazib berish manzili..." class="w-full px-4 py-3 rounded-xl border text-sm"></textarea>
+        <div class="flex justify-between items-center pt-3 border-t">
+            <span class="font-extrabold text-gold-600 text-lg">{{ total_price|price_uzs }} {{ t.currency }}</span>
+            <button type="submit" class="bg-obsidian-950 text-gold-400 px-6 py-3 rounded-xl font-extrabold text-sm">Tasdiqlash ✓</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

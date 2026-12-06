@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load market_filters %}
+{% block title %}{{ t.cart }}{% endblock %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-3 sm:px-6 py-8">
+    <h1 class="text-2xl font-extrabold mb-6">{{ t.your_cart }}</h1>
+    {% if cart_items %}
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 space-y-3">
+            {% for item in cart_items %}
+            <div class="bg-white rounded-2xl p-4 border flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <img src="{{ item.product.get_image }}" class="w-16 h-16 rounded-xl object-contain bg-slate-50">
+                    <div>
+                        <h3 class="font-bold text-sm">{% tr_name item.product %}</h3>
+                        <p class="text-xs text-slate-500">{{ item.unit_price|price_uzs }} {{ t.currency }}</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="/cart/qty/{{ item.key }}/minus/" class="w-7 h-7 bg-slate-100 rounded-lg flex items-center justify-center font-bold">−</a>
+                    <span class="font-extrabold text-xs">{{ item.qty }}</span>
+                    <a href="/cart/qty/{{ item.key }}/plus/" class="w-7 h-7 bg-slate-100 rounded-lg flex items-center justify-center font-bold">+</a>
+                    <span class="font-extrabold text-sm ml-2">{{ item.subtotal|price_uzs }} {{ t.currency }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="bg-white rounded-3xl p-6 border border-gold-500/40 shadow-lg space-y-4 h-fit">
+            <h2 class="font-extrabold text-base">{{ t.order_summary }}</h2>
+            <form method="post" class="flex gap-2">
+                {% csrf_token %}
+                <input type="text" name="promo_code" value="{{ promo_code }}" placeholder="ABUZAY10" class="flex-1 px-3 py-2 rounded-xl border text-xs font-bold uppercase">
+                <button type="submit" class="bg-obsidian-950 text-gold-400 px-4 py-2 rounded-xl text-xs font-extrabold">{{ t.apply }}</button>
+            </form>
+            <div class="text-xs space-y-2 pt-2 border-t">
+                <div class="flex justify-between"><span>{{ t.subtotal }}</span><b>{{ subtotal_price|price_uzs }} {{ t.currency }}</b></div>
+                {% if discount_amount > 0 %}<div class="flex justify-between text-emerald-600 font-bold"><span>{{ t.discount }}:</span><span>− {{ discount_amount|price_uzs }} {{ t.currency }}</span></div>{% endif %}
+                <div class="flex justify-between text-base font-extrabold pt-2 border-t"><span>{{ t.total_pay }}</span><span class="text-gold-600">{{ total_price|price_uzs }} {{ t.currency }}</span></div>
+            </div>
+            <a href="/orders/checkout/" class="block text-center bg-obsidian-950 text-gold-400 py-3.5 rounded-2xl font-extrabold text-sm">{{ t.checkout_btn }} →</a>
+        </div>
+    </div>
+    {% else %}
+    <div class="bg-white rounded-3xl p-10 text-center max-w-md mx-auto"><p class="font-bold">{{ t.empty_cart }}</p></div>
+    {% endif %}
+</div>
+{% endblock %}

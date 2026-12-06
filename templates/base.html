@@ -1,0 +1,272 @@
+{% load static market_filters %}
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ t.dir }}" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>{% block title %}ABUZAY LUXURY MARKET — Flagman Texnika{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Cairo"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        obsidian: { 950: '#070a10', 900: '#0b0f19', 800: '#131a29', 700: '#1e293b' },
+                        gold: { 300: '#fcd34d', 400: '#fbbf24', 500: '#d4af37', 600: '#b8860b' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes floatPhone {
+            0%, 100% { transform: perspective(1000px) rotateY(-18deg) rotateX(10deg) rotateZ(-8deg) translateY(0px); }
+            50% { transform: perspective(1000px) rotateY(-12deg) rotateX(6deg) rotateZ(-5deg) translateY(-14px); }
+        }
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-140%) skewX(-25deg); }
+            100% { transform: translateX(240%) skewX(-25deg); }
+        }
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.92) translateY(16px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-float-phone { animation: floatPhone 5.5s ease-in-out infinite; }
+        .animate-modal-pop { animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .phone-glare::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 45%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+            animation: shimmerSweep 4s infinite ease-in-out;
+        }
+        .luxury-card { transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        .luxury-card:hover { transform: translateY(-6px); box-shadow: 0 22px 40px -15px rgba(7, 10, 16, 0.16); border-color: #d4af37; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-[#f4f5f8] text-obsidian-950 antialiased flex flex-col min-h-screen pb-16 md:pb-0">
+
+    <!-- YUQORI HEADER (Rasmga 100% mos: 1-qator barcha 8 kategoriya + manzil/til, 2-qator Logo + Katalog + Qidiruv + Buyurtmalar/Tanlangan/Savat/Market AI/Profil) -->
+    <header class="sticky top-0 z-40 bg-obsidian-950/95 backdrop-blur-xl text-white border-b border-gold-500/20 shadow-xl">
+        <!-- 1-QATOR: BARCHA 8 TA KATEGORIYA VA MANZIL / TIL -->
+        <div class="border-b border-white/10 bg-[#0b0f17]">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-4">
+                <nav class="flex items-center gap-4 sm:gap-6 overflow-x-auto no-scrollbar whitespace-nowrap text-xs font-medium">
+                    <a href="/" class="transition {% if not active_category %}text-gold-400 font-bold{% else %}text-slate-300 hover:text-gold-400{% endif %}">
+                        {{ t.all }}
+                    </a>
+                    {% for cat in categories %}
+                    <a href="/?category={{ cat.slug }}"
+                       class="transition {% if active_category == cat.slug or request.GET.category == cat.slug %}text-gold-400 font-bold underline underline-offset-4{% else %}text-slate-200 hover:text-gold-400{% endif %}">
+                        {% tr_name cat %}
+                    </a>
+                    {% endfor %}
+                </nav>
+
+                <div class="hidden xl:flex items-center gap-4 shrink-0 text-xs text-slate-300">
+                    <span class="flex items-center gap-1.5 text-slate-300">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-400"></i>
+                        <span>{{ t.location }}</span>
+                    </span>
+                    <!-- 4 Til (UZ | RU | EN | AR) -->
+                    <div class="flex items-center bg-white/10 rounded-full p-0.5 text-[10px] font-extrabold" dir="ltr">
+                        <a href="/lang/uz/" class="px-2 py-0.5 rounded-full {% if lang == 'uz' %}bg-gold-500 text-obsidian-950{% else %}text-slate-300{% endif %}">UZ</a>
+                        <a href="/lang/ru/" class="px-2 py-0.5 rounded-full {% if lang == 'ru' %}bg-gold-500 text-obsidian-950{% else %}text-slate-300{% endif %}">RU</a>
+                        <a href="/lang/en/" class="px-2 py-0.5 rounded-full {% if lang == 'en' %}bg-gold-500 text-obsidian-950{% else %}text-slate-300{% endif %}">EN</a>
+                        <a href="/lang/ar/" class="px-2 py-0.5 rounded-full {% if lang == 'ar' %}bg-gold-500 text-obsidian-950{% else %}text-slate-300{% endif %}">عربي</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2-QATOR: LOGO + KATALOG + QIDIRUV + YANDEX STYLE IKONKALI MENYU (Buyurtmalar, Tanlangan, Savat, Market AI, Sizning profil) -->
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-3 sm:gap-5">
+            <!-- Brand Logo -->
+            <a href="/" class="flex items-center gap-2.5 shrink-0">
+                <div class="leading-none">
+                    <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-gold-400 block">ABUZAY</span>
+                    <span class="text-[8px] sm:text-[9px] font-bold tracking-[0.28em] text-slate-300 uppercase block mt-0.5">LUXURY MARKET</span>
+                </div>
+            </a>
+
+            <!-- Katalog Pill Tugmasi -->
+            <button type="button" onclick="toggleCatalogDrawer()" class="border border-gold-500/60 hover:border-gold-400 bg-white/5 hover:bg-gold-500/15 text-gold-300 px-3.5 sm:px-5 py-2 rounded-full font-semibold text-xs sm:text-sm flex items-center gap-2 transition shrink-0">
+                <i data-lucide="menu" class="w-4 h-4 text-gold-400"></i>
+                <span>{{ t.catalog }}</span>
+            </button>
+
+            <!-- Qidiruv Paneli -->
+            <form action="/" method="get" class="flex-1 max-w-md relative hidden md:block">
+                <input type="text" name="q" value="{{ request.GET.q|default:'' }}" placeholder="{{ t.search_ph }}"
+                       class="w-full px-4 py-2 rounded-full bg-white/10 border border-white/15 focus:border-gold-400 outline-none text-xs sm:text-sm text-white placeholder-slate-400 transition">
+                <button type="submit" class="absolute {% if lang == 'ar' %}left-3{% else %}right-3{% endif %} top-1/2 -translate-y-1/2 text-slate-400 hover:text-gold-400">
+                    <i data-lucide="search" class="w-4 h-4"></i>
+                </button>
+            </form>
+
+            <!-- O'ng taraf: Buyurtmalar | Tanlangan | Savat | Market AI | Sizning profil (Rasmdagidek!) -->
+            <div class="flex items-center gap-3 sm:gap-5 shrink-0 text-[11px] font-medium text-slate-300">
+                <a href="/track/" class="hidden sm:flex flex-col items-center gap-1 hover:text-gold-400 transition">
+                    <i data-lucide="package" class="w-5 h-5 text-slate-400"></i>
+                    <span>{{ t.orders }}</span>
+                </a>
+                <a href="/wishlist/" class="hidden sm:flex flex-col items-center gap-1 hover:text-gold-400 transition relative">
+                    <i data-lucide="heart" class="w-5 h-5 text-slate-400"></i>
+                    <span>{{ t.wishlist }}</span>
+                </a>
+                <a href="/cart/" class="flex flex-col items-center gap-1 hover:text-gold-400 transition relative">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-slate-300"></i>
+                    <span>{{ t.cart }}</span>
+                    <span class="absolute -top-1 -right-1 bg-gold-500 text-obsidian-950 text-[9px] font-extrabold px-1.5 rounded-full">{{ cart_count|default:0 }}</span>
+                </a>
+                <button type="button" onclick="toggleAiChat()" class="hidden sm:flex flex-col items-center gap-1 hover:text-gold-400 transition">
+                    <span class="w-5 h-5 rounded-full border-2 border-slate-400 flex items-center justify-center text-[9px] font-extrabold text-gold-400">AI</span>
+                    <span>{{ t.market_ai }}</span>
+                </button>
+                <a href="{% if user.is_authenticated %}/accounts/profile/{% else %}/accounts/telegram/{% endif %}" class="flex flex-col items-center gap-1 group">
+                    <div class="relative w-8 h-8 rounded-full bg-white border-2 border-gold-400 flex items-center justify-center text-base shadow">
+                        🦊
+                        <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-rose-500 border border-obsidian-950"></span>
+                    </div>
+                    <span class="text-[10px] text-slate-200 group-hover:text-gold-400">
+                        {% if user.is_authenticated %}{{ user.first_name|default:t.your_profile }}{% else %}{{ t.your_profile }}{% endif %}
+                    </span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Katalog Ochiladigan Menyu -->
+        <div id="catalog-drawer" class="hidden bg-obsidian-900 border-t border-gold-500/20 shadow-2xl">
+            <div class="max-w-7xl mx-auto p-4 sm:p-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {% for cat in categories %}
+                <a href="/?category={{ cat.slug }}" class="flex items-center gap-3 p-3 rounded-2xl bg-white/5 hover:bg-gold-500/15 border border-white/10 hover:border-gold-400 transition">
+                    <div class="w-10 h-10 rounded-xl bg-obsidian-950 text-gold-400 flex items-center justify-center border border-gold-500/30">
+                        <i data-lucide="{{ cat.icon|default:'smartphone' }}" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-sm text-white">{% tr_name cat %}</p>
+                        <p class="text-xs text-gold-400">{{ cat.products.count }}</p>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </header>
+
+    {% if messages %}
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-3 space-y-2">
+        {% for message in messages %}
+        <div class="bg-obsidian-950 text-white px-4 py-3 rounded-2xl text-xs font-bold flex items-center justify-between shadow-lg border border-gold-500/40">
+            <span class="text-gold-400">✦ <span class="text-white">{{ message }}</span></span>
+            <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white ml-3">✕</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <main class="flex-1">{% block content %}{% endblock %}</main>
+
+    <!-- ANIMATSIYALI TEZKOR BUYURTMA VA MA'LUMOT MODALI (Bitta mahsulotni bosganda ochiladi!) -->
+    <div id="quick-product-modal" class="hidden fixed inset-0 z-50 bg-obsidian-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6" onclick="if(event.target===this) closeQuickModal()">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-gold-500/40 animate-modal-pop">
+            <div class="bg-obsidian-950 text-white px-5 py-3.5 flex items-center justify-between border-b border-gold-500/20">
+                <span class="text-xs font-extrabold tracking-widest text-gold-400 uppercase" id="qm-brand">APPLE</span>
+                <button type="button" onclick="closeQuickModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-gold-500 hover:text-obsidian-950 flex items-center justify-center font-bold transition">✕</button>
+            </div>
+            <div class="p-5 sm:p-7 grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+                <div class="bg-slate-50 rounded-2xl p-4 aspect-square flex items-center justify-center border border-slate-100 relative overflow-hidden">
+                    <img id="qm-image" src="" alt="" class="w-full h-full object-contain hover:scale-105 transition duration-500">
+                    <span class="absolute top-3 left-3 bg-gold-500 text-obsidian-950 text-[10px] font-extrabold px-2.5 py-1 rounded-full">0% NASIYA</span>
+                </div>
+                <div class="space-y-4">
+                    <h3 id="qm-title" class="text-lg sm:text-xl font-extrabold text-obsidian-950 leading-snug"></h3>
+                    <p id="qm-specs" class="text-xs text-slate-600 bg-amber-50/80 border border-amber-200/70 p-3 rounded-xl leading-relaxed"></p>
+                    <div>
+                        <span id="qm-old-price" class="text-xs text-slate-400 line-through block"></span>
+                        <div class="text-2xl font-extrabold text-obsidian-950" id="qm-price"></div>
+                        <div class="text-xs font-bold text-gold-600 mt-1" id="qm-monthly"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5 pt-2">
+                        <a id="qm-cart-link" href="#" class="bg-obsidian-950 hover:bg-obsidian-800 text-gold-400 py-3 rounded-xl font-extrabold text-xs text-center shadow transition">
+                            + {{ t.add_to_cart }}
+                        </a>
+                        <a id="qm-buy-link" href="#" class="bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-obsidian-950 py-3 rounded-xl font-extrabold text-xs text-center shadow transition">
+                            ⚡ {{ t.buy_now }}
+                        </a>
+                    </div>
+                    <a id="qm-detail-link" href="#" class="block text-center text-xs font-bold text-slate-500 hover:text-gold-600 underline">
+                        {{ t.details_btn }} →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MARKET AI OYNA -->
+    <div id="ai-chat-box" class="hidden fixed bottom-20 right-5 z-50 w-80 sm:w-96 bg-white rounded-3xl shadow-2xl border border-gold-500/40 overflow-hidden">
+        <div class="bg-obsidian-950 text-white px-4 py-3 flex justify-between items-center">
+            <span class="font-bold text-xs text-gold-400">✦ {{ t.market_ai }}</span>
+            <button onclick="toggleAiChat()" class="text-slate-400 hover:text-white">✕</button>
+        </div>
+        <div id="ai-messages" class="p-4 h-56 overflow-y-auto space-y-2 text-xs bg-slate-50">
+            <div class="bg-white p-3 rounded-2xl border">{{ t.ai_welcome }}</div>
+        </div>
+        <form onsubmit="sendAiMessage(event)" class="p-2 border-t flex gap-2">
+            <input type="text" id="ai-input" placeholder="..." class="flex-1 px-3 py-2 rounded-xl border text-xs outline-none">
+            <button type="submit" class="bg-obsidian-950 text-gold-400 px-3 py-2 rounded-xl text-xs font-bold">→</button>
+        </form>
+    </div>
+
+    <footer class="bg-obsidian-950 text-slate-400 text-xs mt-16 border-t border-gold-500/20">
+        <div class="max-w-7xl mx-auto px-4 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <span class="font-serif text-lg font-bold text-gold-400">ABUZAY LUXURY MARKET</span>
+                <p class="text-slate-400 mt-1">Smartfonlar, Noutbuklar va Eksklyuziv Aksessuarlar • +998 99 123 98 78</p>
+            </div>
+            <div class="flex gap-4">
+                <a href="/about/" class="hover:text-gold-400">{{ t.about }}</a>
+                <a href="/track/" class="hover:text-gold-400">{{ t.track_order }}</a>
+                <a href="/accounts/telegram/" class="text-gold-400 font-bold">{{ t.auth_btn }}</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        function toggleCatalogDrawer() { document.getElementById('catalog-drawer').classList.toggle('hidden'); }
+        function toggleAiChat() { document.getElementById('ai-chat-box').classList.toggle('hidden'); }
+        function openQuickModal(el) {
+            document.getElementById('qm-brand').textContent = el.dataset.brand;
+            document.getElementById('qm-title').textContent = el.dataset.name;
+            document.getElementById('qm-specs').textContent = el.dataset.desc;
+            document.getElementById('qm-price').textContent = el.dataset.price;
+            document.getElementById('qm-old-price').textContent = el.dataset.oldprice;
+            document.getElementById('qm-monthly').textContent = el.dataset.monthly;
+            document.getElementById('qm-image').src = el.dataset.image;
+            document.getElementById('qm-cart-link').href = '/cart/add/' + el.dataset.id + '/';
+            document.getElementById('qm-buy-link').href = '/cart/add/' + el.dataset.id + '/?buy_now=1';
+            document.getElementById('qm-detail-link').href = '/product/' + el.dataset.slug + '/';
+            document.getElementById('quick-product-modal').classList.remove('hidden');
+        }
+        function closeQuickModal() { document.getElementById('quick-product-modal').classList.add('hidden'); }
+        async function sendAiMessage(e) {
+            e.preventDefault();
+            const inp = document.getElementById('ai-input');
+            const msg = inp.value.trim();
+            if (!msg) return;
+            const box = document.getElementById('ai-messages');
+            box.innerHTML += `<div class="bg-obsidian-950 text-gold-400 p-2.5 rounded-xl ml-8 text-right">${msg}</div>`;
+            inp.value = '';
+            const res = await fetch('/api/v1/ai-support/', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({message: msg}) });
+            const data = await res.json();
+            box.innerHTML += `<div class="bg-white p-2.5 rounded-xl border mr-6">${data.reply}</div>`;
+            box.scrollTop = box.scrollHeight;
+        }
+    </script>
+</body>
+</html>

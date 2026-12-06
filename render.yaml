@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: abuzay-market
+    env: python
+    plan: free
+    buildCommand: "bash build.sh"
+    startCommand: "gunicorn config.wsgi:application"
+    envVars:
+      - key: DEBUG
+        value: "0"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: TELEGRAM_BOT_TOKEN
+        value: ""
+      - key: TELEGRAM_BOT_USERNAME
+        value: ""

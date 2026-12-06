@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% load market_filters %}
+{% block title %}{{ t.wishlist }}{% endblock %}
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+    {% for item in items %}
+    <div class="bg-white rounded-2xl p-3 border"><img src="{{ item.product.get_image }}" class="w-full h-36 object-contain"><p class="font-bold text-xs mt-2">{% tr_name item.product %}</p></div>
+    {% endfor %}
+</div>
+{% endblock %}
